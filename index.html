@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peachy Birthday Gacha</title>
+  <meta name="description" content="Open birthday gacha boxes to reveal Pokémon-style friend cards for Peachy.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">
+      <span class="emoji">🍑</span>
+      <h1>Peachy’s Birthday Gacha</h1>
+    </div>
+    <div class="controls">
+      <button id="pull1" class="btn primary">Open a box</button>
+      <button id="share" class="btn outline">Share pulls</button>
+      <button id="settingsBtn" class="btn ghost">⚙︎</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="arena">
+      <div class="box-area" id="boxArea"></div>
+      <p class="hint">Open one box at a time. Progress is saved locally so Peachy can keep pulling. 🎉</p>
+    </section>
+
+    <section class="album">
+      <div class="album-header">
+        <h2>Your Album</h2>
+        <div id="albumStats" class="muted"></div>
+        <button id="resetBtn" class="btn danger small">Reset Progress</button>
+      </div>
+      <div id="albumGrid" class="album-grid"></div>
+    </section>
+    <!-- Completion Modal -->
+  <div id="completeModal" class="panel hidden" role="dialog" aria-modal="true">
+    <div class="panel-inner" style="max-width:720px">
+      <div class="panel-header">
+        <h3>🎉 Collection Complete!</h3>
+        <button id="closeComplete" class="btn ghost">✕</button>
+      </div>
+      <div class="panel-content" id="completeContent">
+        <!-- Filled by JS with the custom message -->
+      </div>
+    </div>
+  </div>
+</main>
+
+  <div id="settingsPanel" class="panel hidden" role="dialog" aria-modal="true">
+    <div class="panel-inner">
+      <div class="panel-header">
+        <h3>Settings & Roster</h3>
+        <button id="closeSettings" class="btn ghost">✕</button>
+      </div>
+      <div class="panel-content">
+        <div class="grid2">
+          <div>
+            <label class="label">Completion message</label>
+            <textarea id="completionMsg" rows="4" placeholder="Write the message that pops up when all cards are collected"></textarea>
+            <label class="label">From</label>
+            <input id="completionFrom" type="text" placeholder="Your name or nickname">
+          </div>
+          <div>
+            <label class="switch">
+              <input type="checkbox" id="allowDupes">
+              <span>Allow duplicates</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="confettiToggle" checked>
+              <span>Confetti on rare/legendary</span>
+            </label>
+          </div>
+          <div>
+            <label>Rarity weights (percent-ish)</label>
+            <div class="weights">
+              <label>C</label><input id="wCommon" type="number" value="60" min="0" max="100">
+              <label>R</label><input id="wRare" type="number" value="25" min="0" max="100">
+              <label>E</label><input id="wEpic" type="number" value="12" min="0" max="100">
+              <label>L</label><input id="wLegendary" type="number" value="3" min="0" max="100">
+            </div>
+          </div>
+        </div>
+
+        <details class="roster-editor">
+          <summary>Edit roster (JSON)</summary>
+          <p class="muted small">Replace with your friends. Fields: <code>id</code>, <code>name</code>, <code>rarity</code> (Common, Rare, Epic, Legendary), <code>tagline</code>, <code>color</code>, optional <code>img</code> (URL or data URI).</p>
+          <textarea id="rosterJson" rows="14"></textarea>
+          <div class="right">
+            <button id="saveRoster" class="btn primary">Save Roster</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="confetti"></canvas>
+
+  <footer class="footer">
+    <span>Made with 🧁 for Peachy. Customize the roster in ⚙︎ and redeploy anywhere (Netlify, Vercel, GitHub Pages).</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
